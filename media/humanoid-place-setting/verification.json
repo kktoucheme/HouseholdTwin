@@ -1,0 +1,268 @@
+{
+  "schema": "household_twin.humanoid_place_setting/1",
+  "success": true,
+  "source_fixture": "Storage1",
+  "destination_fixture": "Table0",
+  "stages": [
+    {
+      "id": "open_drawer",
+      "label": "Open the console drawer",
+      "start_s": 0.0
+    },
+    {
+      "id": "take_fork",
+      "label": "Pick up the fork",
+      "start_s": 6.84
+    },
+    {
+      "id": "close_drawer",
+      "label": "Close the drawer",
+      "start_s": 14.16
+    },
+    {
+      "id": "walk_to_table",
+      "label": "Carry the fork to the table",
+      "start_s": 19.5
+    },
+    {
+      "id": "set_fork",
+      "label": "Set the fork beside the saucer",
+      "start_s": 42.42
+    },
+    {
+      "id": "take_cake",
+      "label": "Pick up the cake",
+      "start_s": 46.92
+    },
+    {
+      "id": "plate_cake",
+      "label": "Place the cake on the saucer",
+      "start_s": 55.3
+    },
+    {
+      "id": "inspect",
+      "label": "Release and check the setting",
+      "start_s": 59.8
+    }
+  ],
+  "events": [
+    {
+      "event": "handle_contact",
+      "t": 3.519999999999834,
+      "jaw_forces_N": [
+        18.944047243616616,
+        19.004826752540204
+      ]
+    },
+    {
+      "event": "open",
+      "t": 5.55999999999961,
+      "drawer_m": 0.1656916158585081
+    },
+    {
+      "event": "pinch",
+      "item": "display_fork_a0cd773a",
+      "t": 12.480000000000837,
+      "jaw_forces_N": [
+        15.673224252534636,
+        11.005344178535728
+      ]
+    },
+    {
+      "event": "lift",
+      "item": "display_fork_a0cd773a",
+      "t": 14.160000000001398,
+      "lift_m": 0.1292930163987156,
+      "hold_duration_s": 0.6000000000002004,
+      "supported_frames": 0,
+      "opposing_contact_frames": 16,
+      "measured_frames": 16,
+      "source_support": "Storage1_drawer_l",
+      "rotation_at_lift_deg": 19.12571701765957
+    },
+    {
+      "event": "close",
+      "t": 18.500000000000625,
+      "drawer_m": -0.0007757744525954672,
+      "push_contact_frames": 26
+    },
+    {
+      "event": "open_jaws",
+      "item": "display_fork_a0cd773a",
+      "t": 46.0400000000103
+    },
+    {
+      "event": "release",
+      "item": "display_fork_a0cd773a",
+      "t": 46.36000000001069
+    },
+    {
+      "event": "pinch",
+      "item": "display_cupcake_03965c23",
+      "t": 53.620000000019566,
+      "jaw_forces_N": [
+        13.999842635487749,
+        14.003339239532973
+      ]
+    },
+    {
+      "event": "lift",
+      "item": "display_cupcake_03965c23",
+      "t": 55.30000000002162,
+      "lift_m": 0.1280972942017209,
+      "hold_duration_s": 0.6000000000007333,
+      "supported_frames": 0,
+      "opposing_contact_frames": 16,
+      "measured_frames": 16,
+      "source_support": "Table0",
+      "rotation_at_lift_deg": 5.725007837074693
+    },
+    {
+      "event": "open_jaws",
+      "item": "display_cupcake_03965c23",
+      "t": 58.92000000002604
+    },
+    {
+      "event": "release",
+      "item": "display_cupcake_03965c23",
+      "t": 59.240000000026434
+    }
+  ],
+  "planner": {
+    "steps": [
+      "open_drawer",
+      "take_fork",
+      "close_drawer",
+      "walk_to_table",
+      "set_fork",
+      "take_cake",
+      "plate_cake",
+      "inspect"
+    ],
+    "drawer_fraction": 0.95,
+    "lift_m": 0.13,
+    "step_length_m": 0.18,
+    "reason": "Pull 0.171 m with the left hand; the fork starts 0.084 m behind the pull along its axis. The right-hand lift targets 0.022 m above the fork setting height before the left hand shuts the drawer. The stances are 1.62 m apart, about nine midpoint steps. Set the fork beside the saucer, plate the cake with the left hand, then inspect after release.",
+    "model": "gpt-6.2-astra",
+    "parent_model": "1e163e7e537514e820a45bdaf80fa2e691e51feda2b8aa31a3f5bcaa43fb8c9e",
+    "effort": "xhigh",
+    "transport": "official_codex_cli",
+    "observation": "MuJoCo reset state with metric poses, masses, joint limits and support roles",
+    "prompt_sha256": "ac0342bd44291b42fb60418e4e439117248863b17be5c7656c1ecb203e5f31f6"
+  },
+  "open_drawer_decision": {
+    "action": "proceed",
+    "reason": "The drawer opened 165.5 mm of the requested 171 mm, both jaws registered handle contact, and the drawer still supports the fork.",
+    "model": "gpt-6.2-astra",
+    "prompt_sha256": "073578751613a5bedf300f8ea5d1d78ff4b4dafd3c2576f3be6244274577c405",
+    "observed": {
+      "simulation_s": 6.84,
+      "drawer": "Storage1_drawer_l",
+      "stroke_m": [
+        0.0,
+        0.179999969
+      ],
+      "actual_travel_m": 0.1655,
+      "requested_travel_m": 0.17099999999999999,
+      "fork_xyz_m": [
+        -1.18222,
+        3.18584,
+        -1.00817
+      ],
+      "fork_on_drawer": true,
+      "left_contact": {
+        "event": "handle_contact",
+        "t": 3.519999999999834,
+        "jaw_forces_N": [
+          18.944047243616616,
+          19.004826752540204
+        ]
+      },
+      "handle_xyz_m": [
+        -1.08901,
+        3.18629,
+        -1.0422
+      ],
+      "right_hand_xyz_m": [
+        -1.24315,
+        3.50553,
+        -0.8868
+      ],
+      "next_task": "extract fork, close drawer, walk and set the table"
+    }
+  },
+  "verification": {
+    "terminal": {
+      "drawer_closed": true,
+      "fork_on_table": true,
+      "cake_on_saucer": true,
+      "saucer_supported": true,
+      "hands_released": true,
+      "slow": true
+    },
+    "terminal_frames": 14,
+    "fork_initially_in_drawer": true,
+    "drawer_peak_m": 0.17921703509362588,
+    "holding_rotation_peak_deg": {
+      "display_cupcake_03965c23": 7.437413855863841,
+      "display_fork_a0cd773a": 21.746360683109224
+    },
+    "cake_tilt_peak_deg": 9.91935761460768,
+    "cake_rotation_peak_deg": 10.889000162726026,
+    "peak_stance_slip_m": 0.00028560750518178215,
+    "travel_m": 2.426997152464353,
+    "walk_both_feet_air_frames": 0,
+    "walk_frames": 573,
+    "unintended_walk_contacts": [],
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_grasps": {
+      "right": {
+        "lift_m": 0.1292930163987156,
+        "hold_duration_s": 0.6000000000002004,
+        "supported_frames": 0,
+        "opposing_contact_frames": 16,
+        "measured_frames": 16,
+        "source_support": "Storage1_drawer_l",
+        "rotation_at_lift_deg": 19.12571701765957,
+        "transport_opposed_fraction": 0.998745294855709,
+        "transport_opposed_frames": 796,
+        "transport_sampled_frames": 797,
+        "transport_duration_s": 31.880000000008906,
+        "transport_peak_relative_rotation_deg": 4.018458000253914,
+        "median_finger_forces_N": [
+          5.7680846424548395,
+          5.6721527747028055
+        ],
+        "walk_external_load_frames": 0
+      },
+      "left": {
+        "lift_m": 0.1280972942017209,
+        "hold_duration_s": 0.6000000000007333,
+        "supported_frames": 0,
+        "opposing_contact_frames": 16,
+        "measured_frames": 16,
+        "source_support": "Table0",
+        "rotation_at_lift_deg": 5.725007837074693,
+        "transport_opposed_fraction": 1.0,
+        "transport_opposed_frames": 90,
+        "transport_sampled_frames": 90,
+        "transport_duration_s": 3.620000000004424,
+        "transport_peak_relative_rotation_deg": 2.694433229953108,
+        "median_finger_forces_N": [
+          4.6394939138248,
+          4.639418496267437
+        ],
+        "walk_external_load_frames": 0
+      }
+    },
+    "target_body_constraints": 0
+  }
+}

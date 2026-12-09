@@ -1,0 +1,3 @@
+Viewer: LiteReality-Agent, Apache-2.0. https://github.com/LiteReality/LiteReality-Agent
+HouseholdTwin adds offline loading, browser controls and display metering for imported room lights.
+Three.js: 0.168.0, MIT; see vendor/three/LICENSE and lock.json.

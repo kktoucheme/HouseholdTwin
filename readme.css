@@ -1,0 +1,28 @@
+.repo-header {border-bottom:1px solid var(--line)}
+.repo-header .wrap,.repo-file {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.repo-header .wrap {min-height:var(--nav-height)}
+.repo-header .under-link,.repo-file a,.repo-related a {font-size:14px}
+.repo-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,300px);align-items:start;gap:clamp(24px,4vw,70px);padding-block:clamp(26px,5vw,76px)}
+.repo-document {min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.repo-file {padding:13px clamp(18px,3.5vw,48px);border-bottom:1px solid var(--line);color:var(--muted)}
+.repo-file>span {font:500 13px/1.4 var(--mono)}
+.repo-file a,.repo-related a {text-decoration:underline;text-underline-offset:3px}
+.repo-text {padding:clamp(21px,3.5vw,48px);line-height:1.65;overflow-wrap:anywhere}
+.repo-text h1,.repo-text h2 {color:var(--ink);font-family:var(--serif);font-weight:400;letter-spacing:-.035em}
+.repo-text h1 {margin:0;font-size:clamp(38px,5vw,64px);line-height:1.1}
+.repo-text h2 {margin:1.3em 0 .45em;padding-top:.75em;border-top:1px solid var(--line);font-size:clamp(24px,2.5vw,34px);line-height:1.2}
+.repo-text p {margin:.6em 0 1em}
+.repo-text p:last-child {margin-bottom:0}
+.repo-text code {font:400 .86em/1.5 var(--mono);color:#314b3a}
+.repo-text pre {max-width:100%;overflow:auto;margin:12px 0 18px;padding:14px 17px;background:#e8ebe2;border-radius:4px}
+.repo-text pre code {white-space:pre}
+.repo-text table {width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+.repo-text th,.repo-text td {padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.repo-text th {color:var(--muted);font-weight:600}
+.repo-text th:first-child,.repo-text td:first-child {padding-left:0}
+.repo-aside {min-width:0}
+.repo-home {display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.repo-home img {display:block;width:100%;height:auto;aspect-ratio:1455/1149;object-fit:contain}
+.repo-home>span {display:flex;justify-content:space-between;padding:12px 15px;border-top:1px solid var(--line);color:#334e40}
+.repo-related {display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:19px}
+@media(max-width:800px){.repo-layout{grid-template-columns:minmax(0,1fr)}.repo-aside{max-width:440px}.repo-text table{table-layout:fixed}.repo-text th:first-child{width:42%}}

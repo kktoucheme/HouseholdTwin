@@ -1,0 +1,34 @@
+{
+  "eye": [
+    0.2220449169389849,
+    1.1108401585284455,
+    -0.08993161085535985
+  ],
+  "forward": [
+    -0.022063441504454905,
+    0.9786394243945766,
+    -0.20439687270022264
+  ],
+  "up": [
+    -0.004606960111314043,
+    0.20434494730275027,
+    0.9788881031202538
+  ],
+  "hf": 1.2799416321930788,
+  "vf": 0.7199671681086068,
+  "cx": 0.5,
+  "cy": 0.32,
+  "width": 1280,
+  "height": 720,
+  "anchor_id": "frame_00008",
+  "anchor_row": 4,
+  "source_seconds": 7.11381,
+  "projection": "pinhole, normalized coordinates indexed from top left, lens.apply classic MuJoCo near 0.035m far 75m",
+  "world_units": "m",
+  "world_frame": "ARKit registered MuJoCo world",
+  "horizontal_fov_degrees": 104.0,
+  "selection": "Physical origin of measured ARKit frame frame_00008 at 7.114s, virtual 104-degree horizontal lens angled into the room. This measured origin was selected using paired scan/simulation images. A vertical lens shift leaves room for both robot feet.",
+  "wide_pose_row": 4,
+  "wide_pose_frame": "frame_00008",
+  "wide_pose_source_s": 7.11381
+}

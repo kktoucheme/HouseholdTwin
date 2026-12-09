@@ -1,0 +1,52 @@
+{
+  "native_key": "1e163e7e537514e820a45bdaf80fa2e691e51feda2b8aa31a3f5bcaa43fb8c9e",
+  "gym": "HouseholdTwin-v0",
+  "family": "drawer_stow",
+  "seed": 7,
+  "reset": true,
+  "steps": 1,
+  "action_shape": [
+    11
+  ],
+  "observation_shapes": {
+    "proprioception": [
+      18
+    ],
+    "instruction": [],
+    "rgb": [
+      240,
+      320,
+      3
+    ]
+  },
+  "region_position_error_m_after_reset": {
+    "Window0CurtainLeft": 0.0,
+    "Window0CurtainRight": 0.0,
+    "Window1CurtainLeft": 0.0,
+    "Window1CurtainRight": 0.0,
+    "Window2CurtainLeft": 0.0,
+    "Window2CurtainRight": 0.0,
+    "Window3RollerShade": 0.0,
+    "Window4RollerShade": 0.0
+  },
+  "region_position_error_m_after_step": {
+    "Window0CurtainLeft": 0.0,
+    "Window0CurtainRight": 0.0,
+    "Window1CurtainLeft": 0.0,
+    "Window1CurtainRight": 0.0,
+    "Window2CurtainLeft": 0.0,
+    "Window2CurtainRight": 0.0,
+    "Window3RollerShade": 0.0,
+    "Window4RollerShade": 0.0
+  },
+  "reward": 0.0,
+  "warnings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

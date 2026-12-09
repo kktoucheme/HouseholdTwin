@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete matched-camera comparison · HouseholdTwin</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#1b1e1d;color:#f4f1ea;font-family:system-ui,sans-serif}
+  main{max-width:1100px;margin:0 auto;padding:clamp(14px,4vw,40px) 14px}
+  h1{font-size:clamp(20px,3vw,28px);margin:0 0 8px}
+  p{line-height:1.55;margin:0 0 14px}
+  video{display:block;width:100%;height:auto;max-height:77vh;background:#121413}
+  footer{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+  a{color:#acd7c8} #status{font-size:14px;color:#ddd;margin-top:8px}
+.scene-jumps,.shotlinks{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.scene-jumps{font-size:15px} h2{font-size:19px;margin:20px 0 8px}</style>
+<main>
+  <h1>Original video and reconstruction</h1>
+  <p>The original phone recording is on the left. The reconstructed home follows the same camera path on the right.</p>
+  <nav aria-label="Jump to an object in the recording" class="scene-jumps">Jump to <a href="#t=12.7" data-seconds="12.7">Wall clock</a><a href="#t=23.4" data-seconds="23.4">Entry console</a><a href="#t=77.23" data-seconds="77.23">Patio curtain</a><a href="#t=91" data-seconds="91">Log basket</a><a href="#t=124" data-seconds="124">Kitchen counter</a><a href="#t=159" data-seconds="159">Sink shade</a><a href="#t=150" data-seconds="150">Dining table</a></nav>
+  <video id="clip" controls playsinline preload="metadata" aria-label="Full phone video synchronized with the reconstructed view"></video>
+  <p id="status" role="status">Loading the full recording…</p>
+  <footer>
+    <a href="curtains.html">Watch the curtain pull and release</a><a href="../?focus=Sofa0">Explore the home</a>
+    <a href="../?focus=WallCabinet">Preview cabinet doors</a>
+    <a href="full-walk.mp4?v=site-en" download>Download MP4</a>
+    <a href="full-walk.webm?v=site-en" download>Download WebM</a>
+  </footer><section><h2>Matched-camera stills</h2><div class="shotlinks"><a href="clock.jpg">Entry wall clock</a><a href="console.jpg">Entry console</a><a href="hearth.jpg">Hearth and log basket</a><a href="kitchen.jpg">Kitchen counter</a><a href="table_detail.jpg">Dining table</a><a href="patio.jpg">Patio window and curtains</a><a href="rollershade.jpg">Kitchen roller shade</a></div></section>
+</main>
+<script>
+  const clip = document.querySelector('#clip');
+  const statusEl = document.querySelector('#status');
+  const mp4 = 'full-walk.mp4?v=site-en', webm = 'full-walk.webm?v=site-en';
+  const files = clip.canPlayType('video/mp4; codecs="avc1.42E01E"') ? [mp4, webm] : [webm, mp4];
+  const fragment = location.hash.match(/^#t=(\d+(?:\.\d+)?)$/);
+  let objectURL, attempt = 0;
+  const time = seconds => Math.floor(seconds / 60) + ' min ' + Math.floor(seconds % 60) + ' s';
+
+  async function load() {
+    if (attempt >= files.length) {
+      statusEl.textContent = 'Playback is unavailable in this browser. Use the download link below.';
+      return;
+    }
+    const file = files[attempt++];
+    if (objectURL) URL.revokeObjectURL(objectURL);
+    objectURL = undefined;
+    try {
+      if (location.protocol === 'file:') { clip.src = file; return; }
+      // A range response enables native streaming and seeking. The project server also
+      // runs on Python versions which send the entire file even for this Range request.
+      const response = await fetch(file, {headers:{Range:'bytes=0-1'}});
+      if (!response.ok) throw new Error(String(response.status));
+      if (response.status === 206) {
+        clip.src = file;
+      } else {
+        statusEl.textContent = 'Loading the recording for seeking.';
+        objectURL = URL.createObjectURL(await response.blob());
+        clip.src = objectURL;
+      }
+    } catch {
+      // Some offline/file-serving configurations allow media loads but disallow fetch.
+      clip.src = file;
+    }
+  }
+  clip.addEventListener('error', load);
+  clip.addEventListener('loadedmetadata', () => {
+    if (Number.isFinite(clip.duration) && clip.duration > 0) {
+      if (fragment) clip.currentTime = Math.min(Number(fragment[1]), clip.duration);
+      statusEl.textContent = 'Duration: ' + time(clip.duration) + '. Drag the playhead to any moment.';
+    } else {
+      statusEl.textContent = 'Drag the playhead to seek.';
+    }
+  });
+  document.querySelectorAll('[data-seconds]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();history.replaceState(null,'',a.hash);
+    const seek=()=>{clip.currentTime=Number(a.dataset.seconds)};
+    if(clip.readyState>=1) seek(); else clip.addEventListener('loadedmetadata',seek,{once:true});
+  }));
+  load();
+</script>
+</html>

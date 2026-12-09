@@ -1,0 +1,60 @@
+{
+  "schema": "household_twin.humanoid_showcase/2",
+  "capture": "42445173",
+  "parent_native_key": "1e163e7e537514e820a45bdaf80fa2e691e51feda2b8aa31a3f5bcaa43fb8c9e",
+  "embodiment": "Unitree G1 with two simulated Panda parallel-jaw grippers",
+  "description": "G1 opens the entry console drawer with its left hand, takes the fork from the wooden rack with its right, and closes the drawer. It carries the fork to the dining table 1.62 m away, sets it beside the saucer, and plates the cake with its left hand. Duration: 61.0 s.",
+  "control_note": "GPT-6.2 reads the simulator state at reset and after opening the drawer. Two simulated parallel-jaw grippers hold free objects by contact and friction. The pelvis follows a guided path and each stance foot is constrained after touchdown.",
+  "chapters": [
+    {
+      "id": "open_drawer",
+      "label": "Open the console drawer",
+      "time_s": 0.0
+    },
+    {
+      "id": "take_fork",
+      "label": "Pick up the fork",
+      "time_s": 6.84
+    },
+    {
+      "id": "close_drawer",
+      "label": "Close the drawer",
+      "time_s": 14.16
+    },
+    {
+      "id": "walk_to_table",
+      "label": "Carry the fork to the table",
+      "time_s": 19.5
+    },
+    {
+      "id": "set_fork",
+      "label": "Set the fork beside the saucer",
+      "time_s": 42.42
+    },
+    {
+      "id": "take_cake",
+      "label": "Pick up the cake",
+      "time_s": 46.92
+    },
+    {
+      "id": "plate_cake",
+      "label": "Place the cake on the saucer",
+      "time_s": 55.3
+    },
+    {
+      "id": "inspect",
+      "label": "Release and check the setting",
+      "time_s": 59.8
+    }
+  ],
+  "views": {
+    "paired": "Split view · Full body at left, hand contacts and drawer travel at right.",
+    "observer": "Room camera · The camera stays still during each walking shot so you can compare foot and floor motion.",
+    "phone": "Phone viewpoint · The simulation camera uses a pose recorded in the original video.",
+    "hands": "Hand close-up · Check opposing pad contact, unsupported lift and release."
+  },
+  "simulation_time_s": 61.000000000028585,
+  "video": "film.json",
+  "run_evidence": "verification.json",
+  "frame_signals": "frame-signals.json"
+}

@@ -1,0 +1,43 @@
+{
+  "release": "d17bfc82b0ecdec5b349076d70fc4f376f8527b3327dbce0a8729bb2d0f55f20",
+  "capture": "42445173",
+  "humanoid_media": "humanoid-place-setting",
+  "resource_links": {
+    "github": null,
+    "paper": null,
+    "pdf": null
+  },
+  "physics": {
+    "drawer": {
+      "video": "media/results/household_inverse_20261202/bathroom",
+      "source": "https://hoi-dataset.ethz.ch/",
+      "error_mm": 6.739838236399106,
+      "span_mm": 282.2456965017434
+    },
+    "microwave": {
+      "video": "media/results/household_inverse_20261202/microwave",
+      "source": "https://tu-rbo.github.io/articulated-objects/",
+      "baseline_mm": 8.428933897088168,
+      "fit_mm": 6.098632123832832,
+      "rgbd_mm": 72.7510875848851
+    },
+    "force": {
+      "video": "media/results/household_inverse_20261202/drawer-force",
+      "source": "https://zenodo.org/records/1036660",
+      "force_n": [
+        3.1292935798657595,
+        2.9281465354532084
+      ],
+      "displacement_mm": [
+        27.024454822770878,
+        42.16045265761235
+      ],
+      "decision": "retain_current_home_parameters"
+    }
+  },
+  "isaac": {
+    "base": "media/results/isaac_sim_open_20261201/",
+    "release": "d17bfc82b0ecdec5b349076d70fc4f376f8527b3327dbce0a8729bb2d0f55f20",
+    "runtime": "4.5.0"
+  }
+}

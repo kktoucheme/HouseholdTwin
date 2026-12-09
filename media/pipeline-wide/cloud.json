@@ -1,0 +1,30 @@
+{
+  "capture": "arkit_42445173",
+  "anchor": "frame_00008",
+  "source_seconds": 7.11381,
+  "width": 1280,
+  "height": 720,
+  "camera": "camera.json",
+  "ply": "view-cloud.ply",
+  "registration": "registration.json",
+  "voxel_m": 0.013,
+  "tsdf_truncation_m": 0.055,
+  "depth_frames": 665,
+  "input_observations": 27802210,
+  "depth_filter": "ARKit confidence high (2), edges and zero depths suppressed",
+  "fused_vertices": 1842747,
+  "visible_points": 164043,
+  "retextured_points": 163079,
+  "registered_to_source": 47080,
+  "viewport_measured_surface_fraction": 0.9803786892361112,
+  "depth_range_m": [
+    0.1782829761505127,
+    8.708951950073242
+  ],
+  "method": "Registered metric LiDAR TSDF fusion, front surface raycast, stratified screen samples, visibility-aware photographic retexturing.",
+  "record": "little-endian u16 u,v (wide top-left UV, 0..65535),u16 optical z (mm),u8 R,G,B,confidence; far first.",
+  "source_pose_file": "paired_inputs/arkit_42445173/rgbd_source/lowres_wide.traj",
+  "first_source_s": 0.999583,
+  "last_source_s": 166.967024,
+  "sensor_clock_offset_s": 8098.137696
+}

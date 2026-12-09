@@ -1,0 +1,65 @@
+{
+  "version": "0.168.0",
+  "files": [
+    {
+      "file": "build/three.module.js",
+      "sha256": "bdbe1d0133b5e8e02bd6299abc75338ab32e5225c0db39f4f3e76a22cbbeb156",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+      "bytes": 1298981
+    },
+    {
+      "file": "examples/jsm/loaders/GLTFLoader.js",
+      "sha256": "11ea6cf692882d7a2770f2cbb485724def0aa4e623abcfe45fbf74aa0ea5bc55",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 110043
+    },
+    {
+      "file": "examples/jsm/loaders/DRACOLoader.js",
+      "sha256": "cc54e930544deb21180d2b3425138556b7e4d27a01c8f58caf132eb8d8b731a5",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/loaders/DRACOLoader.js",
+      "bytes": 13637
+    },
+    {
+      "file": "examples/jsm/controls/OrbitControls.js",
+      "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/controls/OrbitControls.js",
+      "bytes": 32134
+    },
+    {
+      "file": "examples/jsm/environments/RoomEnvironment.js",
+      "sha256": "85869bdd22f7cf0b22e68dcefe6cb710480af0f5c901a76f7a7764fd07fc8014",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/environments/RoomEnvironment.js",
+      "bytes": 3606
+    },
+    {
+      "file": "examples/jsm/utils/BufferGeometryUtils.js",
+      "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 31768
+    },
+    {
+      "file": "examples/jsm/libs/draco/draco_decoder.js",
+      "sha256": "30e4d486fa020737af10e3c56197693e5b904bdc05b8bfa5d7b06751dec6da04",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/libs/draco/draco_decoder.js",
+      "bytes": 719410
+    },
+    {
+      "file": "examples/jsm/libs/draco/draco_wasm_wrapper.js",
+      "sha256": "e8049906ef3f8f75d3456c22a3f31bfdfe5b5b5bd09ccdec613b9e9a49d554d8",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/libs/draco/draco_wasm_wrapper.js",
+      "bytes": 58763
+    },
+    {
+      "file": "examples/jsm/libs/draco/draco_decoder.wasm",
+      "sha256": "c55a594e8ffd18426d36b27fea9618af3df5e173640a3e56d46f09d76f0574f2",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/libs/draco/draco_decoder.wasm",
+      "bytes": 285747
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.168.0/LICENSE",
+      "bytes": 1081
+    }
+  ]
+}

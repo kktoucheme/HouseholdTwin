@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-hosting="pages">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241e19">
+<meta name="description" content="Turn a single RGB-D video of a home into an interactive robot training environment. Explore its furniture, task bindings, subtask dependencies and Gym success conditions.">
+<title>HouseholdTwin · From RGB-D video to a robot training environment</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/pipeline-wide/input.jpg?v=en20261206" fetchpriority="high">
+<link rel="stylesheet" href="site.css?v=resources20261206">
+<link rel="stylesheet" href="cinema.css?v=en20261206">
+<link rel="stylesheet" href="tasks.css?v=en20261206">
+<link rel="stylesheet" href="gym.css?v=en20261206">
+<link rel="stylesheet" href="results.css?v=en20261206">
+<script type="module" src="site.js?v=en20261206"></script>
+<script type="module" src="cinema.js?v=video20261206"></script>
+<script type="module" src="humanoid-film.js?v=video20261206"></script>
+<script type="module" src="tasks.js?v=video20261206"></script>
+<script type="module" src="experiments.js?v=en20261206"></script>
+<script type="module" src="gym.js?v=en20261206"></script>
+</head>
+<body>
+<a class="skip-link" href="#tasks">Skip to grounded tasks</a>
+<header class="masthead" aria-hidden="true" inert>
+ <div class="wrap nav-inner">
+  <a class="wordmark" href="#home" lang="en">HouseholdTwin</a>
+  <button type="button" class="menu-toggle" aria-controls="chapters-menu" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+  <nav class="main-nav" id="chapters-menu" aria-label="Project navigation">
+    <a href="#abstract">Overview</a><a href="#reconstruction">Reconstruction</a><a href="#gym">Interactive assets</a><a href="#tasks">Grounded tasks</a><a href="#evaluation">Policy evaluation</a>
+    <a class="nav-room" href="room/" target="_blank" rel="noopener">Explore the home <span aria-hidden="true">↗</span></a>
+  </nav>
+ </div>
+</header>
+<main id="main">
+<section class="pipeline-film" id="home" aria-labelledby="hero-title" data-stage="0">
+ <div class="pipeline-screen">
+  <div class="pipeline-gate" aria-hidden="true">
+   <div class="pipeline-plate" data-plate="1"><img src="media/pipeline-wide/cloud-particles.webp?v=en20261206" alt="" decoding="async"></div>
+   <div class="pipeline-plate" data-plate="2"><img src="media/pipeline-wide/scene-clay.webp?v=en20261206" alt="" decoding="async"><img src="media/pipeline-wide/scene-edges.webp?v=en20261206" alt="" decoding="async"></div>
+   <div class="pipeline-plate" data-plate="3"><img src="media/pipeline-wide/scene-color.webp?v=en20261206" alt="" decoding="async"></div>
+   <div class="pipeline-plate" data-plate="4"><img src="media/pipeline-wide/scene-robot.webp?v=en20261206" alt="" decoding="async"></div>
+   <canvas class="pipeline-canvas"></canvas>
+   <video data-film-track="robot" muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+  </div>
+  <div class="pipeline-scan" aria-hidden="true">
+   <img src="media/pipeline-wide/input.jpg?v=en20261206" alt="" fetchpriority="high" width="720" height="960">
+   <video data-film-track="scan" muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+  </div>
+  <div class="pipeline-shade" aria-hidden="true"></div>
+  <div class="pipeline-bar">
+   <span class="pipeline-source" lang="en">ARKitScenes</span>
+   <nav aria-label="Introduction shortcuts"><a href="#abstract">Overview</a><a href="#tasks">Tasks</a><a href="#evaluation">Evaluation</a><a href="#project-links">Code &amp; paper</a><button type="button" id="film-fit" aria-pressed="false" hidden>Fit full frame</button><button type="button" id="film-screen" aria-pressed="false" hidden>Full screen</button></nav>
+  </div>
+  <div class="pipeline-story">
+   <div class="pipeline-copy" aria-live="polite" aria-atomic="true">
+    <p class="pipeline-kicker"><span id="film-count">01 / 05</span><i aria-hidden="true"></i><span id="film-kind" lang="en">RGB-D VIDEO</span></p>
+    <h1 id="hero-title" lang="en">HouseholdTwin</h1><h2 id="pipeline-title" hidden></h2>
+    <p id="film-text">Start with a phone video of this home. Step through its reconstruction and watch a robot set the table.</p>
+   </div>
+   <div class="pipeline-actions">
+    <button type="button" class="pipeline-next" id="film-next">Next · Color point cloud <span aria-hidden="true">→</span></button>
+    <button type="button" class="pipeline-prev" id="film-prev" hidden>Previous</button>
+    <a class="pipeline-demo pipeline-full-scan" data-film="0" href="room/comparison/index.html">Watch the full comparison</a>
+    <a class="pipeline-demo pipeline-cloud-file" href="media/pipeline-wide/orbit-cloud.ply?v=en20261206" download>Download point cloud · PLY</a>
+    <a class="pipeline-demo pipeline-full-robot" href="#humanoid-demo">Watch the robot episode</a>
+   </div>
+  </div>
+  <div class="pipeline-foot">
+   <div class="pipeline-stops" role="group" aria-label="Choose a reconstruction stage">
+    <button type="button" data-film-step="0" aria-pressed="true">Phone video</button>
+    <button type="button" data-film-step="1" aria-pressed="false">Point cloud</button>
+    <button type="button" data-film-step="2" aria-pressed="false">Wireframe</button>
+    <button type="button" data-film-step="3" aria-pressed="false">Simulation</button>
+    <button type="button" data-film-step="4" aria-pressed="false">Robot</button>
+   </div>
+   <label class="pipeline-look" hidden><span>View angle</span><input id="film-look" type="range" min="-100" max="100" step="1" value="0" aria-label="Rotate the point cloud left or right"></label>
+   <button type="button" class="pipeline-play" aria-label="Play or pause the phone recording"><span aria-hidden="true" class="pipeline-play-icon"></span><span id="film-play-label">Play recording</span></button>
+  </div>
+ </div>
+</section>
+
+<section id="abstract" class="section wrap overview" aria-labelledby="overview-title">
+ <header class="project-intro">
+  <div><p class="chapter-no" lang="en">HouseholdTwin</p><h2 id="overview-title">From a single RGB-D video to a robot training environment</h2>
+   <nav id="project-links" class="resource-links" aria-label="Project code and paper">
+    <a class="code-entry" href="readme.html">Code <span aria-hidden="true">→</span></a>
+    <button type="button" disabled>GitHub <small>Pending</small></button>
+<button type="button" disabled>Paper <small>Pending</small></button>
+<button type="button" disabled>PDF <small>Pending</small></button>
+   </nav>
+  </div>
+  <div><p>“Put the leftovers in a bowl and refrigerate them” means a different bowl, shelf and pickup location in every home. How can a robot practice that task in the kitchen shown in the video?</p>
+  <p>HouseholdTwin combines depth frames with the phone’s recorded camera poses to build a 3D point cloud of the room. Color frames show each piece of furniture from different angles. The resulting Gymnasium environment binds tasks to the reconstructed surfaces, storage spaces and movable joints.</p>
+  <div class="intro-links"><a href="room/" target="_blank" rel="noopener">Explore the 3D home ↗</a><a href="#tasks">Explore tasks in this home ↓</a></div></div>
+ </header>
+ <figure class="project-figure">
+  <div class="overview-panels">
+   <a class="overview-still" href="#reconstruction"><img src="media/scene/living-real.webp" width="960" height="1280" loading="lazy" alt="Living room windows, chairs and table in the original phone recording"><span>Phone recording</span></a>
+   <a class="overview-model" href="room/" target="_blank" rel="noopener"><img src="media/scene/hero.webp" width="1455" height="1149" loading="lazy" alt="Cutaway of the reconstructed home, with a link to the 3D walkthrough"><span>Reconstructed home</span></a>
+   <a class="overview-still" href="#humanoid-demo"><img src="media/humanoid-place-setting/observer.jpg?v=en20261206" loading="lazy" alt="G1 operating the open drawer in the entry console"><span>Bimanual manipulation</span></a>
+  </div>
+  <figcaption><strong>ARKitScenes</strong> The original video, the reconstructed home and a robot performing a task in it.</figcaption>
+ </figure>
+</section>
+
+<section id="reconstruction" class="section" aria-labelledby="compare-title"><div class="wrap">
+ <header class="chapter-heading"><p class="chapter-no" lang="en">Reconstruction</p><h2 id="compare-title">Reconstructing the room and its furniture</h2><p>Depth and camera poses establish the room layout. Complementary views provide evidence of each object’s shape, appearance and size. Drag the divider to compare the recording and reconstruction from the same viewpoint.</p></header>
+ <div class="camera-picks" role="group" aria-label="Choose a comparison viewpoint">
+  <button type="button" data-shot="living" aria-pressed="true">Entry and living room</button><button type="button" data-shot="kitchen" aria-pressed="false">Kitchen counter</button><button type="button" data-shot="curtain" aria-pressed="false">Patio window and curtains</button>
+ </div>
+ <div class="recon-grid">
+  <figure class="compare-figure">
+   <div class="compare-photo" id="compare-photo">
+    <img id="sim-photo" loading="lazy" alt="Simulation render from the matched camera pose" src="media/scene/living-sim.webp" width="960" height="1280">
+    <img id="real-photo" loading="lazy" alt="Frame from the original phone video" src="media/scene/living-real.webp" width="960" height="1280">
+    <div class="image-labels" aria-hidden="true"><span>Phone recording</span><span>Simulation</span></div>
+    <span class="compare-line" aria-hidden="true"><span>‹ ›</span></span>
+    <input type="range" id="split" min="0" max="100" step="1" value="50" aria-label="Adjust how much of the phone recording is visible" aria-valuetext="50% phone recording">
+   </div>
+   <figcaption><span id="shot-caption">Living room from the entry · 00:07</span><span>Drag to compare</span></figcaption>
+  </figure>
+  <aside class="camera-notes"><span class="chapter-no" lang="en">Camera alignment</span><h3 id="shot-title">Living room from the entry</h3><p id="shot-description">Compare the positions of the dining table, sofa back and windowsill. The chair backs also reveal where foreground objects obscure the room.</p>
+   <dl><div><dt>Video source</dt><dd>ARKitScenes</dd></div><div><dt>Recording length</dt><dd>02:47</dd></div><div><dt>Camera time</dt><dd id="shot-time">00:07</dd></div></dl>
+   <a class="under-link" data-film="shot" href="room/comparison/index.html">Play the full comparison from here <span aria-hidden="true">↗</span></a>
+  </aside>
+ </div>
+</div></section>
+
+<section id="gym" class="section" aria-labelledby="gym-title"><div class="wrap">
+ <header class="chapter-heading"><p class="chapter-no" lang="en">Interactive assets</p><h2 id="gym-title">Making furniture interactive</h2><p>Watch recorded MuJoCo interactions with the curtain, drawer and refrigerator door, or locate each object in the 3D home.</p></header>
+ <p class="asset-copy">A coding agent writes Blender scripts from reference images and measured dimensions. The compiler attaches handles, contact surfaces and storage regions to their moving parts. A drawer carries its interior as it slides, while contact moves the objects inside. Deformation nodes drive the curtain’s visible folds.</p>
+ <div id="gym-playground"></div>
+</div></section>
+
+<section id="tasks" class="section task-section" aria-labelledby="tasks-title"><div class="wrap">
+ <header class="chapter-heading"><p class="chapter-no" lang="en">Grounded tasks</p><h2 id="tasks-title">How does a task bind to this home?</h2><p>Each template specifies objects and relationships. The available fixtures narrow the choices. Constraint search and a coding agent propose bindings, which are checked against moving parts, storage space and subtask dependencies. Portable props such as utensils are placed at deployment.</p></header>
+ <div id="tasks-workbench">
+  <div class="task-filters">
+   <label for="task-category">Activity<select id="task-category"><option value="">All activities</option></select></label>
+   <label for="task-facility">Required fixture<select id="task-facility"><option value="">All fixtures</option></select></label>
+   <label for="task-picker">Task template<select id="task-picker"></select></label>
+   <span id="task-count" aria-live="polite"></span>
+  </div>
+  <article class="task-sheet" aria-labelledby="task-name">
+   <header class="task-heading"><div><p id="task-family" lang="en"></p><h3 id="task-name"></h3><p id="task-instruction"></p></div><a id="task-source" class="under-link" target="_blank" rel="noopener" hidden>Original task definition ↗</a></header>
+   <div class="task-columns">
+    <div class="stage-col"><h4 class="sheet-heading">Subtasks and dependencies</h4><p class="guide">Select a step to see its action, bound objects and success conditions.</p>
+     <ol id="task-stages" aria-label="Select a subtask"></ol>
+     <div id="stage-detail" class="stage-detail" aria-live="polite"></div>
+    </div>
+    <div class="scene-col"><h4 class="sheet-heading">Where are the task roles in this home?</h4>
+     <figure class="plan-figure"><canvas id="task-map" role="img" aria-label="Reconstructed floor plan with numbers matching the role table below" aria-describedby="map-active"></canvas>
+      <figcaption><span><i class="map-symbol"></i>Selected step</span><span><i class="map-symbol muted"></i>Other task roles</span><span>Positions at reset</span></figcaption></figure>
+     <p id="map-active" class="map-active"></p>
+     <div class="fixture-links"><span>Locate in the 3D home</span><div id="bound-fixtures"></div></div>
+     <details id="reset-photo"><summary>View the scene at reset</summary><img id="reset-still" loading="lazy" alt="Scene at reset for the selected task"></details>
+    </div>
+   </div>
+   <div class="task-footnotes">
+    <details class="role-mapping" open><summary>From template roles to scene objects</summary>
+     <table class="role-table"><thead><tr><th scope="col">Required type and role</th><th scope="col">Object in this home</th><th scope="col">Parent fixture or starting location</th></tr></thead><tbody id="role-rows"></tbody></table>
+    </details>
+    <div class="task-conditions"><details class="initial-definition"><summary>What must hold at reset?</summary><ul id="initial-rules"></ul></details>
+    <details class="goal-definition" open><summary>What counts as success?</summary><p id="task-rule"></p><ul id="task-final"></ul></details><a id="task-controller" class="under-link" target="_blank" rel="noopener" hidden>Open this task in the robot console ↗</a></div>
+   </div>
+  </article>
+ </div><noscript>Download the <a href="tasks.json">task definitions</a> for role bindings, stage dependencies and end conditions.</noscript>
+</div></section>
+
+<section class="section case-section" id="evaluation" aria-labelledby="evaluation-title"><div class="wrap">
+ <header class="chapter-heading"><p class="chapter-no" lang="en">Policy deployment &amp; evaluation</p><h2 id="evaluation-title">How is a policy deployed and evaluated?</h2><p>A planner with access to object poses and joint states sets a table in this home. G1 executes the plan and MuJoCo records what happens. Select a step to compare the video, contact forces and success conditions at the same instant.</p></header>
+ <article id="humanoid-demo" aria-labelledby="humanoid-title">
+  <header class="case-heading">
+   <div><p class="chapter-no" lang="en">Unitree G1 · GPT-6.2-Astra</p><h3 id="humanoid-title">From the entry drawer to a place setting</h3></div>
+   <div class="case-places" aria-label="Furniture bound to this task"><a id="case-source" href="room/?focus=Storage1" target="_blank" rel="noopener"><small>Pick up</small>Entry console · left drawer ↗</a><span aria-hidden="true">→</span><a id="case-destination" href="room/?focus=Table0" target="_blank" rel="noopener"><small>Place</small>Dining table · beside and on the saucer ↗</a></div>
+  </header>
+  <div class="case-viewer">
+   <div class="humanoid-footage">
+    <div class="humanoid-cameras" role="group" aria-label="Episode camera views"><button type="button" data-humanoid-view="paired" aria-pressed="true">Split view</button><button type="button" data-humanoid-view="observer" aria-pressed="false">Room camera</button><button type="button" data-humanoid-view="hands" aria-pressed="false">Hand close-up</button><button type="button" data-humanoid-view="phone" aria-pressed="false">Phone viewpoint</button></div>
+    <video id="humanoid-movie" controls playsinline preload="none" poster="media/humanoid-place-setting/paired-start.jpg?v=en20261206" aria-label="G1 takes a fork from a drawer and crosses the room to set the table"><source src="media/humanoid-place-setting/paired.mp4?v=en20261206" type="video/mp4"><source src="media/humanoid-place-setting/paired.webm?v=en20261206" type="video/webm"><track kind="captions" srclang="en" label="Task stages" src="media/humanoid-place-setting/stages.en.vtt?v=en20261206"></video>
+    <p class="humanoid-caption" id="humanoid-view-note">Synchronized cameras · Full simulation episode</p>
+    <details class="humanoid-reference" hidden><summary>Compare with the original phone frame</summary><figure><img alt="Frame from the phone video at the corresponding camera pose" loading="lazy"><figcaption></figcaption></figure></details>
+   </div>
+   <aside class="case-reader" aria-labelledby="case-stage-title">
+    <header><span>Current stage</span><time id="case-clock">00:00.00</time></header>
+    <h4 id="case-stage-title" aria-live="polite">Open the entry console drawer</h4>
+    <dl class="case-explanation"><div><dt>Policy action</dt><dd id="case-action">Align the left gripper with the handle and pull along the drawer rail.</dd></div><div><dt>Success condition</dt><dd id="case-rule">Both pads must contact the handle and the drawer must travel far enough.</dd></div></dl>
+    <div id="case-samples" hidden><h5>Measurements at this frame</h5><dl id="case-readings"></dl></div>
+    <p id="case-window" hidden></p>
+    <button type="button" id="case-cue" hidden></button>
+    <p id="case-feedback" role="status" hidden></p>
+   </aside>
+   <div class="case-timeline">
+    <h4>Explore the episode by step</h4><div id="humanoid-chapters" role="group" aria-label="Play from the selected task step"></div>
+   </div>
+  </div>
+  <div class="case-method">
+   <section aria-labelledby="case-deploy-title"><h4 id="case-deploy-title">How the policy is deployed</h4>
+    <dl><div><dt>Reset and role binding</dt><dd>The fork starts in a rack inside the left drawer. The saucer and cake start on the dining table. The planner receives their poses, masses and supports, along with the drawer axis and travel limits.</dd></div>
+    <div><dt>From plan to action</dt><dd id="case-plan">The model orders a fixed set of skills and chooses the drawer stroke, lift height and step length. Inverse kinematics drives the arms. Contact and friction at the pads hold the objects.</dd></div>
+    <div><dt>A second decision</dt><dd id="case-decision">After opening, the planner reads the measured travel, handle contact and fork support. It can proceed, pull farther or stop.</dd></div></dl>
+   </section>
+   <section aria-labelledby="case-assess-title"><h4 id="case-assess-title">How the episode is scored</h4>
+    <p>The evaluator checks that both pads still hold each object after it clears its support. During walking it checks for extra support under the fork, foot contact and stance-foot slip. After release, it reads the final state of the table, fork, cake and saucer.</p>
+    <p id="case-outcome"></p><ul id="case-terminal" aria-label="End conditions across the last samples of this episode"></ul>
+    <div class="case-resources"><a href="media/humanoid-place-setting/grasp-frames.jpg?v=en20261206" target="_blank" rel="noopener">Inspect grasp and release frames ↗</a><a href="media/humanoid-place-setting/verification.json?v=en20261206" target="_blank" rel="noopener">Episode measurements ↗</a></div>
+   </section>
+  </div>
+  <details class="case-protocol"><summary>How can visual policies be compared in the Gym?</summary>
+   <p>The G1 planner in this episode receives privileged state. Its pelvis follows a guided path with stance-foot constraints. A visual policy can instead receive an instruction, fixed or wrist-camera images and proprioception. The evaluator reads simulator contacts and joint states separately to score the episode.</p>
+   <p>For a policy comparison, hold the robot, action interface, task bindings, reset seeds, control frequency and step limit fixed. Call  <code>reset(seed=seed)</code>  to reset, then  <code>step(action)</code> to step. Record completed subtasks, the terminal state and the reason each episode ended before aggregating success rates.</p>
+   <a href="#tasks" class="under-link">Explore task dependencies and success conditions ↑</a>
+  </details>
+  <noscript>Play the complete recording above or open the <a href="media/humanoid-place-setting/verification.json">episode measurements</a> to inspect the grasps and final place setting.</noscript>
+ </article>
+</div></section>
+
+<section class="section result-section" id="physics" aria-labelledby="physics-title"><div class="wrap">
+ <header class="chapter-heading"><p class="chapter-no" lang="en">Physical calibration</p><h2 id="physics-title">Calibrating motion from real interactions</h2><p>Depth frames give us shape and scale, but similar-looking doors can have different pivot points and resistance. We fit these quantities to recorded furniture interactions and use held-out trials to test what transfers.</p></header>
+ <div id="physics-lab"></div>
+</div></section>
+
+<section class="section" id="method" aria-labelledby="method-title"><div class="wrap">
+ <header class="chapter-heading"><p class="chapter-no" lang="en">Resources</p><h2 id="method-title">Scene and research resources</h2></header>
+ <div class="method-list">
+  <details><summary>The original video and its camera path</summary><p>Walk through the 3D home or locate individual pieces of furniture. The colored point cloud and the phone’s recorded poses share a coordinate system. The side-by-side video follows the same camera path through the real and simulated rooms.</p><div class="intro-links"><a href="room/" target="_blank" rel="noopener">Explore the home ↗</a><a href="media/pipeline-wide/orbit-cloud.ply?v=en20261206" download>Download point cloud</a><a href="room/comparison/index.html">Full comparison film</a></div></details>
+  <details><summary>Task definitions and Gym calls</summary><p>Each deployed task records its role bindings, dependencies, reset positions and success conditions.</p><pre><code>obs, info = env.reset(seed=7)
+obs, reward, terminated, truncated, info = env.step(action)</code></pre><div class="intro-links"><a href="tasks.json" download>Download task definitions</a><a href="media/records/gym-reset-step.json" target="_blank" rel="noopener">Reset and step record</a></div></details>
+  <details id="isaac-export" hidden><summary>Open this home in Isaac Sim</summary><div class="export-layout"><img loading="lazy" alt="The same kitchen, paused in Isaac Sim"><div><p class="export-note"></p><a class="export-download" download="HouseholdTwin.usdz">Download the home as USDZ</a></div></div></details>
+ </div></div></section>
+</main>
+<nav aria-label="Section navigation" class="chapter-dots" hidden><a href="#abstract"><span>Project overview</span></a><a href="#reconstruction"><span>Scene reconstruction</span></a><a href="#gym"><span>Interactive assets</span></a><a href="#tasks"><span>Grounded tasks</span></a><a href="#evaluation"><span>Policy evaluation</span></a><a href="#physics"><span>Physical calibration</span></a><a href="#method"><span>Resources</span></a></nav>
+<footer class="site-footer"><div class="wrap foot-inner"><a class="wordmark" href="#home" lang="en">HouseholdTwin</a><div><a href="credits/index.html">Credits and licenses</a><a href="https://github.com/apple-aiml-research/ARKitScenes" rel="noopener" target="_blank">ARKitScenes dataset</a><a href="https://robocasa.ai/docs/build/html/use_cases/subtask_annotations.html" rel="noopener" target="_blank">RoboCasa subtask annotations</a><a href="https://behavior.stanford.edu/behavior_components/behavior_tasks.html" rel="noopener" target="_blank">BEHAVIOR task definitions</a><a href="https://maniskill.readthedocs.io/en/latest/user_guide/tutorials/custom_tasks/intro.html" target="_blank" rel="noopener">ManiSkill environment interface</a><a href="#home">Back to the opening ↑</a></div></div></footer>
+<dialog id="film-dialog" aria-labelledby="film-title"><div class="film-head"><div><h2 id="film-title">Original video and reconstruction</h2><p>One camera trajectory · 2 min 47 s</p></div><button type="button" id="close-film" aria-label="Close video">Close</button></div><video id="full-film" playsinline controls preload="none"></video><div class="film-footer"><span>Phone recording on the left, reconstructed home on the right.</span><a href="room/comparison/index.html" target="_blank" rel="noopener">Open standalone player</a></div></dialog>
+</body></html>

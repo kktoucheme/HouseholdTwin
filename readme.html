@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="robots" content="noindex">
+ <meta name="description" content="HouseholdTwin repository README. Learn how the home is reconstructed, how tasks bind to its furniture, and how to open a Gymnasium episode.">
+ <title>HouseholdTwin · Repository README</title>
+ <link rel="icon" href="mark.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="site.css?v=resources20261206">
+ <link rel="stylesheet" href="readme.css">
+</head>
+<body>
+ <a class="skip-link" href="#readme">Skip to README</a>
+ <header class="repo-header"><div class="wrap">
+  <a class="wordmark" href="./">HouseholdTwin</a>
+  <a class="under-link" href="./#abstract">Back to project</a>
+ </div></header>
+ <main class="wrap repo-layout">
+  <article id="readme" class="repo-document" aria-label="Repository README">
+   <header class="repo-file"><span>README.md</span><a href="README.md" download>Download Markdown <span aria-hidden="true">↓</span></a></header>
+   <div class="repo-text"><h1 id="householdtwin">HouseholdTwin</h1>
+<p>HouseholdTwin turns a single handheld RGB-D video of a home into a MuJoCo environment for robot learning. The furniture arrangement in the video defines the initial scene. A robot can pull a drawer by its handle, put an object on a refrigerator shelf, or carry tableware from one part of the home to another.</p>
+<h2 id="from-video-to-an-interactive-home">From video to an interactive home</h2>
+<p>The input is a sequence of color and depth frames with camera intrinsics and recorded poses. Depth frames are fused into a room-scale point cloud. The 3D bounds of a piece of furniture are projected back into the video to select complementary views. A coding agent uses those views, a reference image and the measured dimensions to write a Blender model.</p>
+<p>The compiler assigns visual meshes, collision geometry and interaction regions to the parts that move together. A drawer carries its handle and storage region as it slides. Objects inside move through contact. A curtain uses a deformable mesh with pinned and free regions so its hem can move when pulled.</p>
+<h2 id="how-a-task-fits-a-home">How a task fits a home</h2>
+<p>A task template names roles such as a bowl, two food items and a refrigerator shelf. The deployment process binds those roles to objects and regions available in the home. Subtask dependencies determine when a step can count. Contact, support, containment and joint state determine whether its conditions hold.</p>
+<p>The featured home has <strong>29 task templates and 102 subtasks</strong>. In the leftovers task, the robot puts the chicken and carrot into the same bowl, then puts the loaded bowl in the refrigerator. The plate-stacking task uses the same dining table and checks two support contacts. The medium plate must rest on the large plate and the small plate on the medium plate.</p>
+<h2 id="open-a-gym-episode">Open a Gym episode</h2>
+<p>With a source checkout and Python 3.11 or later, install the package from the repository root.</p>
+<pre><code class="language-bash">python -m pip install -e .
+</code></pre>
+<p>Use the directory containing a deployed <code>robocasa_tasks.json</code> catalog and its referenced scene deployments. The example opens one plate-stacking episode, reads the fixed and wrist cameras and takes one action.</p>
+<pre><code class="language-python">import gymnasium as gym
+import household_twin  # Registers HouseholdTwin-v0.
+
+with gym.make(
+    &quot;HouseholdTwin-v0&quot;,
+    scene_path=&quot;/path/to/deployed-catalog&quot;,
+    task=&quot;rc_size_sorting&quot;,
+    observation_mode=&quot;rgb&quot;,
+    primary_camera=&quot;fixed&quot;,
+    wrist_camera=&quot;pi05_wrist&quot;,
+) as env:
+    observation, info = env.reset(seed=7)
+    fixed_image = observation[&quot;rgb&quot;]
+    wrist_image = observation[&quot;wrist_rgb&quot;]
+    action = env.action_space.sample()
+    observation, reward, terminated, truncated, info = env.step(action)
+</code></pre>
+<p>Policies can use Gymnasium directly. For policies that predict a sequence of actions, <code>AgentSession</code> exposes the action layout and accepts a chunk for execution. The project site also includes a recorded G1 episode. It pairs the policy's stages with camera views, drawer travel and gripper contact forces at the same simulation time.</p></div>
+  </article>
+  <aside class="repo-aside" aria-label="Explore the featured home">
+   <a class="repo-home" href="room/"><img src="media/scene/hero.webp" alt="Cutaway of the reconstructed home showing the kitchen, dining area and living room"><span>Explore the 3D home <span aria-hidden="true">→</span></span></a>
+   <nav class="repo-related" aria-label="Gym example and project resources">
+    <a href="#open-a-gym-episode">Gym quickstart</a><a href="./#tasks">Task catalog</a><a href="./#humanoid-demo">Policy replay</a><a href="credits/index.html">Credits and licenses</a>
+   </nav>
+   <nav class="resource-links" aria-label="Repository and paper links"><button type="button" disabled>GitHub <small>Pending</small></button>
+<button type="button" disabled>Paper <small>Pending</small></button>
+<button type="button" disabled>PDF <small>Pending</small></button></nav>
+  </aside>
+ </main>
+</body>
+</html>
